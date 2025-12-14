@@ -1,28 +1,30 @@
 package com.ecommerce.bankapp.entity;
 
+import com.ecommerce.bankapp.entity.AccountType;
+import com.ecommerce.bankapp.entity.RegisteredUser;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+@Entity
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Entity
 public class Account {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    Long accountNumber;
+    @Column(length = 10)
+    private Long accountNumber; // 10-digit manual generation
 
-    @ManyToOne
-    @JoinColumn(name = "bank_ifsc_code")
-    Bank bank;
+    @Enumerated(EnumType.STRING)
+    private AccountType accountType;
 
-    String accountType;
-    String accountHolderName;
-    String accountHolderAddress;
-    Long accountHolderPhone;
+    private Double balance;
+
+    @OneToOne
+    @JoinColumn(name = "userId", nullable = false, unique = true)
+    private RegisteredUser user;
 }
