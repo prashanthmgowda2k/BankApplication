@@ -23,5 +23,9 @@ public class HomeController {
         return "home";
     }
 
+    public String showLogin(){
+        return "login";
+    }
+
 
 }
